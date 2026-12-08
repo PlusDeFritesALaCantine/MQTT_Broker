@@ -196,3 +196,5 @@ jobs:
           REPO_NAME=$(echo "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')
           ssh -i ~/.ssh/id_ed25519 moua@${{ secrets.SERVER_HOST }} "mkdir -p /home/moua/$REPO_NAME"
           scp -i ~/.ssh/id_ed25519 -r ./* moua@${{ secrets.SERVER_HOST }}:/home/moua/$REPO_NAME/
+          # imagePullPolicy: Always + restart = the pod pulls the :latest image built above
+          ssh -i ~/.ssh/id_ed25519 moua@${{ secrets.SERVER_HOST }} "sudo k3s kubectl rollout restart deploy/futurekawa-subscriber -n futurekawa-app"

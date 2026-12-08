@@ -5,7 +5,7 @@ equateur/entrepot1/mesures, colombie/entrepot1/mesures). Le wildcard sur les
 deux premiers niveaux permet de recevoir les 3 pays sur le même broker/subscriber.
 Payload attendu : {"temperature": 29.5, "humidity": 54.2, "timestamp": "..."}
 
-Écrit directement dans la table `mesures` (schéma utilisé par api_futurekawa),
+Écrit directement dans la table `measures` (schéma utilisé par api_futurekawa),
 en SQL brut pour ne pas dépendre des modèles ORM de ce repo qui suivent un
 schéma différent (countries/warehouses/sensors).
 """
@@ -38,8 +38,8 @@ if not DB_URL:
 engine = create_engine(DB_URL, pool_pre_ping=True)
 
 INSERT_MESURE = text(
-    "INSERT INTO mesures (id, entrepot_id, temperature, humidity, timestamp) "
-    "VALUES (:id, :entrepot_id, :temperature, :humidity, :timestamp)"
+    "INSERT INTO measures (id, warehouse_id, temperature, humidity, timestamp) "
+    "VALUES (:id, :warehouse_id, :temperature, :humidity, :timestamp)"
 )
 
 
@@ -90,7 +90,7 @@ def on_message(client, userdata, msg):
                 INSERT_MESURE,
                 {
                     "id": f"M-{uuid.uuid4().hex[:12]}",
-                    "entrepot_id": entrepot_id,
+                    "warehouse_id": entrepot_id,
                     "temperature": float(temperature),
                     "humidity": float(humidity),
                     "timestamp": timestamp,
